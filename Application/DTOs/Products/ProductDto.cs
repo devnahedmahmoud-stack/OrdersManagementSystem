@@ -8,10 +8,8 @@ namespace Application.DTOs.Products
 {
     public class ProductDto
     {        
-        public int Id { get; set; }
-        [Required, MaxLength(250)]
-        public string Name { get; set; } = "";
-        [Required]
+        public int Id { get; set; }        
+        public string Name { get; set; } = "";        
         public decimal Price { get; set; }        
         public string CategoryName { get; set; } = "";
     }
