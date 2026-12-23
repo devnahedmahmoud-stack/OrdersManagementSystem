@@ -1,7 +1,9 @@
 ﻿using Application.DTOs.Categories;
 using Application.Interfaces;
+using Application.Mapping;
 using Domain.Entities;
 using Infrastructure.Persistence.Contexts;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
@@ -43,8 +45,10 @@ namespace Orders.Controllers
 
             return Ok(category);
         }
+
+        [Authorize]
         [HttpPost]
-        public async Task<ActionResult<int>> Create(PostCategoryDto postCategory)
+        public async Task<ActionResult<CategoryDto>> Create(PostCategoryDto postCategory)
         {
             var category = new Category
             {
@@ -53,9 +57,11 @@ namespace Orders.Controllers
                 IsDeleted = false
             };
             var id = await _categoryRepository.AddAsync(category);
-            return CreatedAtAction(nameof(GetById), new { id }, category);
+            return CreatedAtAction(nameof(GetById), new { id }, CategoryMapping .ToDto (category));
         }
-        [HttpPut("{id:int}")]
+
+        [Authorize]
+        [HttpPatch("{id:int}")]
         public async Task<ActionResult> Update(int id,PostCategoryDto postCategory)
         {
             var category =await _categoryRepository.FindAsync(id);
@@ -64,10 +70,11 @@ namespace Orders.Controllers
 
             category.Name = postCategory.Name;
             
-            await _categoryRepository.UpdateAsync(category);
+            await _categoryRepository.UpdateAsync(id,category);
             return NoContent();
         }
 
+        [Authorize]
         [HttpDelete("{id:int}")]
         public async Task<ActionResult> Delete(int id)
         {

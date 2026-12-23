@@ -1,0 +1,53 @@
+﻿using System.Runtime.InteropServices;
+using Application.DTOs.User;
+using Application.Interfaces;
+using Domain.Entities;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Orders.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class UserController : ControllerBase
+    {
+        private readonly IUserRepository _userRepository;
+        private readonly IPasswordHasher<User> _passwordHasher;
+        private readonly ITokenService _tokenService;
+
+        public UserController(IUserRepository userRepository, IPasswordHasher<User> passwordHasher, ITokenService tokenService)
+        {
+            _userRepository = userRepository;
+            _passwordHasher = passwordHasher;
+            _tokenService = tokenService;
+        }
+
+        [HttpPost("register")]
+        public async Task<ActionResult> Register(RegisterRequest registerRequest)
+        {
+            var existingUser=await _userRepository.GetByEmailAsync(registerRequest.Email);
+            if (existingUser != null)
+                return Conflict();
+            var newUser=new User { FullName= registerRequest.FullName , Email = registerRequest.Email ,Role="Customer",IsDeleted=false};
+            newUser.PassWord = _passwordHasher.HashPassword(newUser, registerRequest.PassWord);
+            await _userRepository.AddAsync(newUser);
+            return Created(); //StatusCode(StatusCodes .Status201Created);
+
+        }
+        [HttpPost("login")]
+        public async Task<ActionResult<LoginResponse>> Login(LoginRequest loginRequest)
+        {
+            var user = await _userRepository.GetByEmailAsync(loginRequest.Email);
+            if (user == null)            
+                return Unauthorized();
+            
+            var verify = _passwordHasher.VerifyHashedPassword(user,user.PassWord,loginRequest.PassWord);
+            if (verify==PasswordVerificationResult.Failed)
+                return Unauthorized();
+            var (token,expires)=_tokenService.CreateToken(user);
+            return Ok(new LoginResponse { DisplayName =user.FullName ,Token=token,ExpiresAt=expires});
+        }
+
+    }
+}
