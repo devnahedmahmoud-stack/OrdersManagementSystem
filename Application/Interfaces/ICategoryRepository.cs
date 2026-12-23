@@ -13,7 +13,7 @@ namespace Application.Interfaces
         Task<IReadOnlyList<CategoryDto>> GetCategoris();
         Task<Category?> FindAsync(int id);
         Task <int> AddAsync(Category category);
-        Task UpdateAsync(Category category);
+        Task UpdateAsync(int id,Category category);
         Task<bool> DeleteAsync(int id);
     }
 }

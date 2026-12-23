@@ -8,7 +8,7 @@ namespace Application.Mapping
 {
     public static class CategoryMapping
     {
-public static CategoryDto ToDto (Category category)
+        public static CategoryDto ToDto(Category category)
         {
             return new CategoryDto
             {
@@ -16,6 +16,5 @@ public static CategoryDto ToDto (Category category)
                 Name = category.Name,
             };
         }
-
     }
 }

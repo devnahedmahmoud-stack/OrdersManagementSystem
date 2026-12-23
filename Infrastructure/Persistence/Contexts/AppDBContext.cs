@@ -4,7 +4,6 @@ using System.Net.Sockets;
 using System.Text;
 using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 
 namespace Infrastructure.Persistence.Contexts
 {
@@ -35,19 +34,19 @@ namespace Infrastructure.Persistence.Contexts
                 p =>
                 {
                     p.HasIndex(p => p.Name).IsUnique();
-                    p.Property(p=> p.Name).IsRequired().HasMaxLength(250);
+                    p.Property(p => p.Name).IsRequired().HasMaxLength(250);
                     p.Property(p => p.Price).IsRequired();
                 });
             modelBuilder.Entity<Product>(
-                e => { 
-                    e.HasOne(p=>p.User)
-                    .WithMany(u=>u.Products)
-                    .HasForeignKey(p=>p.UserId) 
+                e => {
+                    e.HasOne(p => p.User)
+                    .WithMany(u => u.Products)
+                    .HasForeignKey(p => p.UserId)
                     .OnDelete(DeleteBehavior.Restrict);
                     e.ToTable(
                     p => p.HasCheckConstraint("CK_Products_Price", "Price>0")
                     );
-                    });
+                });
 
             modelBuilder.Entity<OrderItem>(
                 item => {
@@ -63,20 +62,29 @@ namespace Infrastructure.Persistence.Contexts
             modelBuilder.Entity<Order>(
                 o =>
                 {
-                    o.ToTable(or=>or.HasCheckConstraint("CK_Orders_Total", "Total>0"));
+                    o.ToTable(or => or.HasCheckConstraint("CK_Orders_Total", "Total>0"));
                 });
 
             //Unique ,Required and MaxLength(250) for Name
             modelBuilder.Entity<Category>(
                 c =>
                 {
-c.HasIndex(c => c.Name).IsUnique();
-                    c.Property(c => c.Name).IsRequired().HasMaxLength(250);                    
+                    c.HasIndex(c => c.Name).IsUnique();
+                    c.Property(c => c.Name).IsRequired().HasMaxLength(250);
                 });
-                
-
-            modelBuilder.Entity<User>()
-                .HasIndex(u=> u.Email).IsUnique();
+            
+            modelBuilder.Entity<User>(
+                u =>
+                {                    
+                    u.Property(u => u.FullName).IsRequired().HasMaxLength(250);
+                    u.HasIndex(u => u.Email).IsUnique();
+                    u.Property(u => u.Email).IsRequired().HasMaxLength(50);
+                    u.Property(u => u.PassWord).IsRequired();//.HasMaxLength(10);
+                    u.Property(u => u.Email).IsRequired().HasMaxLength(50);
+                    u.Property(u => u.Role).IsRequired().HasMaxLength(50);
+                }
+            );
+            
 
             modelBuilder.Entity<Category>()
                 .Property(c => c.IsDeleted).HasDefaultValueSql("0", "DF_Categories_IsDeleted");

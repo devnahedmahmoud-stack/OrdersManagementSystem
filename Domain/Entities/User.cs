@@ -8,14 +8,12 @@ namespace Domain.Entities
 {
     public class User
     {
-        public int Id { get; set; }
-        [Required,MaxLength(250)]
+        public int Id { get; set; }        
         public string FullName { get; set; } = "";
-        [Required, MaxLength(50),EmailAddress]
+        [EmailAddress]
         public string Email { get; set; } = "";
-        [JsonIgnore, Required, MaxLength(50)]
-        public string PassWord { get; set; } = "";
-        [Required, MaxLength(50)]
+        [JsonIgnore]
+        public string PassWord { get; set; } = "";        
         public string Role { get; set; } = "";
         public bool IsDeleted { get; set; }
         public ICollection<Category>? Categories { get; set; }

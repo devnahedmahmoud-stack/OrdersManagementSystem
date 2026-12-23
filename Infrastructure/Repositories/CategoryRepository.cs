@@ -60,9 +60,8 @@ namespace Infrastructure.Repositories
             return category.Id; 
         }
 
-        public async Task UpdateAsync(Category category)
+        public async Task UpdateAsync(int id, Category category)
         {
-
             _context.Categories.Update(category);
             await _context.SaveChangesAsync();
         }
@@ -71,11 +70,12 @@ namespace Infrastructure.Repositories
         {
             var category = await _context.Categories.FindAsync(id);
             if (category == null)
-                return false;
+               return false;           
 
             _context.Categories.Remove(category);
             await _context.SaveChangesAsync();
             return true;
+
         }
     }
 }
