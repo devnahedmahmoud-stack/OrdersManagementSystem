@@ -79,12 +79,12 @@ namespace Infrastructure.Persistence.Contexts
                     u.Property(u => u.FullName).IsRequired().HasMaxLength(250);
                     u.HasIndex(u => u.Email).IsUnique();
                     u.Property(u => u.Email).IsRequired().HasMaxLength(50);
-                    u.Property(u => u.PassWord).IsRequired();//.HasMaxLength(10);
+                    u.Property(u => u.PassWordHash).IsRequired().HasMaxLength(500);
                     u.Property(u => u.Email).IsRequired().HasMaxLength(50);
-                    u.Property(u => u.Role).IsRequired().HasMaxLength(50);
+                    u.Property(u => u.Role).IsRequired().HasMaxLength(50).HasConversion<string>();
+
                 }
             );
-            
 
             modelBuilder.Entity<Category>()
                 .Property(c => c.IsDeleted).HasDefaultValueSql("0", "DF_Categories_IsDeleted");
@@ -99,4 +99,5 @@ namespace Infrastructure.Persistence.Contexts
             //        .HasData     (new User { })  ;         
         }
     }
+    
 }

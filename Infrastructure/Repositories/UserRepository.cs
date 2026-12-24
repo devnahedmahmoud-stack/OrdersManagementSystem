@@ -20,8 +20,10 @@ namespace Infrastructure.Repositories
         }
         public async Task<User?> GetByEmailAsync(string email)
         {
+            var normalEmail = email.ToLowerInvariant();
             var user = await _dbContext.Users
-                .FirstOrDefaultAsync(u=>string.Equals(email,u.Email,StringComparison.OrdinalIgnoreCase));
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u=>u.Email.ToLower()==normalEmail);
             return user;    
             //if (user != null)
             //{

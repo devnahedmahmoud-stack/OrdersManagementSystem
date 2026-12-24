@@ -191,9 +191,10 @@ namespace Infrastructure.Migrations
                         .HasColumnType("bit")
                         .HasDefaultValueSql("0", "DF_Users_IsDeleted");
 
-                    b.Property<string>("PassWord")
+                    b.Property<string>("PassWordHash")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Role")
                         .IsRequired()
