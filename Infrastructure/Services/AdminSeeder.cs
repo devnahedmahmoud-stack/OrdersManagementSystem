@@ -36,7 +36,7 @@ namespace Infrastructure.Services
 
             //var existing = await _context.Users.FirstOrDefaultAsync(u => u.Email == email, ct);
             var existingUser = await _userRepository.GetByEmailAsync(email);
-            if (existingUser != null)
+            if (existingUser!=null)
                 return; // Idempotent: do not overwrite on restarts
 
             var admin = new User

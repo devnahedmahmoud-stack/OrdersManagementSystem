@@ -36,6 +36,7 @@ namespace Infrastructure.Persistence.Contexts
                     p.HasIndex(p => p.Name).IsUnique();
                     p.Property(p => p.Name).IsRequired().HasMaxLength(250);
                     p.Property(p => p.Price).IsRequired();
+                    p.Property(p=>p.CategoryId).IsRequired();
                 });
             modelBuilder.Entity<Product>(
                 e => {
@@ -79,8 +80,7 @@ namespace Infrastructure.Persistence.Contexts
                     u.Property(u => u.FullName).IsRequired().HasMaxLength(250);
                     u.HasIndex(u => u.Email).IsUnique();
                     u.Property(u => u.Email).IsRequired().HasMaxLength(50);
-                    u.Property(u => u.PassWordHash).IsRequired().HasMaxLength(500);
-                    u.Property(u => u.Email).IsRequired().HasMaxLength(50);
+                    u.Property(u => u.PassWordHash).IsRequired().HasMaxLength(500);                   
                     u.Property(u => u.Role).IsRequired().HasMaxLength(50).HasConversion<string>();
 
                 }

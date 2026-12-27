@@ -15,8 +15,9 @@ namespace Application.DTOs.Products
         [Required(ErrorMessage = "Enter Product Price")]        
         public decimal Price { get; set; }
 
-        [Required(ErrorMessage = "Enter Category")]        
-        public string CategoryId { get; set; } = "";
+        [Required(ErrorMessage = "Enter Category")]
+        //[RegularExpression(@"^\d*$", ErrorMessage = "CategoryId must contain only numeric digits.")]
+        public int CategoryId { get; set; } 
 
     }
 }

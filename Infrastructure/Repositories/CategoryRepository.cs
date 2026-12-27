@@ -39,7 +39,7 @@ namespace Infrastructure.Repositories
             return category;
         }
 
-        public async Task<IReadOnlyList<CategoryDto>> GetCategoris()
+        public async Task<IReadOnlyList<CategoryDto>> GetCategorisAsync()
         {
             var categories=await _context.Categories
                 .AsNoTracking()
@@ -62,6 +62,9 @@ namespace Infrastructure.Repositories
 
         public async Task UpdateAsync(int id, Category category)
         {
+            var categoryExist = await _context.Categories.FindAsync(id);
+            if (categoryExist == null)
+                return ;
             _context.Categories.Update(category);
             await _context.SaveChangesAsync();
         }
@@ -72,7 +75,8 @@ namespace Infrastructure.Repositories
             if (category == null)
                return false;           
 
-            _context.Categories.Remove(category);
+            category.IsDeleted = true;
+            _context.Categories.Update(category);
             await _context.SaveChangesAsync();
             return true;
 

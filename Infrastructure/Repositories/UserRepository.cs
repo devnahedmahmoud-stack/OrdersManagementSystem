@@ -23,19 +23,27 @@ namespace Infrastructure.Repositories
             var normalEmail = email.ToLowerInvariant();
             var user = await _dbContext.Users
                 .AsNoTracking()
-                .FirstOrDefaultAsync(u=>u.Email.ToLower()==normalEmail);
-            return user;    
-            //if (user != null)
-            //{
-            //    return UserMapping.ToDto (user);
-            //}
-            //return null;               
+                .FirstOrDefaultAsync(u=>u.Email.ToLower()==normalEmail && !u.IsDeleted);
+            return user;                              
         }
         public async Task<int> AddAsync(User user)
         {
             await _dbContext.Users.AddAsync(user);
             await _dbContext.SaveChangesAsync();
             return user.Id;
+        }
+        public async Task<IReadOnlyList<UserDto>> GetUsersAsync()
+        {
+            return await _dbContext.Users
+                .AsNoTracking()
+                .Where(u => !u.IsDeleted)
+                .Select(u => new UserDto
+                {
+                    Id = u.Id,
+                    FullName = u.FullName,
+                    Email = u.Email,
+                    Role = u.Role.ToString()
+                }).ToListAsync();
         }
     }
 }

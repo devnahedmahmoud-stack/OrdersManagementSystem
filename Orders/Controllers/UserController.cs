@@ -3,6 +3,7 @@ using Application.DTOs.User;
 using Application.Interfaces;
 using Domain.Entities;
 using Domain.Enums;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -25,30 +26,42 @@ namespace Orders.Controllers
         }
 
         [HttpPost("register")]
+        [ProducesResponseType(201)]
+        [ProducesResponseType(409)]
         public async Task<ActionResult> Register(RegisterRequest registerRequest)
         {
-            var existingUser=await _userRepository.GetByEmailAsync(registerRequest.Email);
+            var existingUser = await _userRepository.GetByEmailAsync(registerRequest.Email);
             if (existingUser != null)
-                return Conflict();
-            var newUser=new User { FullName= registerRequest.FullName , Email = registerRequest.Email ,Role =UserRole.Customer ,IsDeleted=false};
+                return Conflict(new { message = "Email is already registered." });
+
+            var newUser = new User { FullName = registerRequest.FullName, Email = registerRequest.Email, Role = UserRole.Customer, IsDeleted = false };
             newUser.PassWordHash = _passwordHasher.HashPassword(newUser, registerRequest.PassWord);
             await _userRepository.AddAsync(newUser);
             return Created(); //StatusCode(StatusCodes .Status201Created);
 
         }
         [HttpPost("login")]
+        [ProducesResponseType(401)]
+        [ProducesResponseType(200)]
         public async Task<ActionResult<LoginResponse>> Login(LoginRequest loginRequest)
         {
             var user = await _userRepository.GetByEmailAsync(loginRequest.Email);
-            if (user == null)            
+            if (user == null)
                 return Unauthorized();
-            
-            var verify = _passwordHasher.VerifyHashedPassword(user,user.PassWordHash,loginRequest.PassWord);
-            if (verify==PasswordVerificationResult.Failed)
-                return Unauthorized();
-            var (token,expires)=_tokenService.CreateToken(user);
-            return Ok(new LoginResponse { DisplayName =user.FullName ,Token=token,ExpiresAt=expires});
-        }
 
+            var verify = _passwordHasher.VerifyHashedPassword(user, user.PassWordHash, loginRequest.PassWord);
+            if (verify == PasswordVerificationResult.Failed)
+                return Unauthorized();
+            var (token, expires) = _tokenService.CreateToken(user);
+            return Ok(new LoginResponse { DisplayName = user.FullName, Token = token, ExpiresAt = expires });
+        }
+        [Authorize(Policy = "AdminOnly")]
+        [HttpGet]
+        [ProducesResponseType(200)]
+        public async Task<ActionResult<IEnumerable<UserDto>>> GetAll()
+        {
+            var users = await _userRepository.GetUsersAsync();
+            return Ok(users);
+        }
     }
 }

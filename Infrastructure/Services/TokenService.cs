@@ -31,7 +31,8 @@ namespace Infrastructure.Services
                 {
                 new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
                 new Claim(JwtRegisteredClaimNames.Email, user.Email),
-                new Claim(JwtRegisteredClaimNames.Name, user.FullName)
+                new Claim(JwtRegisteredClaimNames.Name, user.FullName),
+                new Claim ("role",user.Role.ToString())
             }),
                 Issuer = _settings.Issuer,
                 Audience = _settings.Audience,

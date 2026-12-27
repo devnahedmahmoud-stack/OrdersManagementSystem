@@ -10,7 +10,7 @@ namespace Application.Interfaces
     {
         Task<CategoryDto?> GetByIdAsync(int id);
         Task<CategoryDto?> GetByNameAsync(string name);
-        Task<IReadOnlyList<CategoryDto>> GetCategoris();
+        Task<IReadOnlyList<CategoryDto>> GetCategorisAsync();
         Task<Category?> FindAsync(int id);
         Task <int> AddAsync(Category category);
         Task UpdateAsync(int id,Category category);
