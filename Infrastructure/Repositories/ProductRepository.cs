@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories
 {
-    public class ProductRepository:IProductRepository
+    public class ProductRepository : IProductRepository
     {
         private readonly AppDBContext _context;
 
@@ -24,7 +24,7 @@ namespace Infrastructure.Repositories
         {
             var products = await _context.Products
                 .AsNoTracking()
-                .Where(p =>  !p.IsDeleted)
+                .Where(p => !p.IsDeleted)
                 .Skip((page - 1) * size).Take(size)
                 .Select(p => new ProductDto
                 {
@@ -44,7 +44,7 @@ namespace Infrastructure.Repositories
 
             IQueryable<Product> query = _context.Products
                 .AsNoTracking()
-                .Include(p=>p.Category)
+                .Include(p => p.Category)
                 .Where(p => !p.IsDeleted);
 
             if (!string.IsNullOrWhiteSpace(name))
@@ -63,7 +63,7 @@ namespace Infrastructure.Repositories
                 .OrderBy(p => p.Id)
                 .Skip((page - 1) * size)
                 .Take(size)
-                .Select(p =>ProductMapping.ToDto(p))
+                .Select(p => ProductMapping.ToDto(p))
                 .ToListAsync();
         }
 
@@ -72,7 +72,7 @@ namespace Infrastructure.Repositories
         {
             var product = await _context.Products
                 .AsNoTracking()
-                .Include(p=>p.Category)
+                .Include(p => p.Category)
                 .Where(p => p.Id == id && !p.IsDeleted)
                 .Select(p => ProductMapping.ToDto(p))
                 .FirstOrDefaultAsync();
@@ -93,7 +93,7 @@ namespace Infrastructure.Repositories
         {
             var products = await _context.Products
                 .AsNoTracking()
-                .Include(p=>p.Category)
+                .Include(p => p.Category)
                 .Where(p => p.Name.Contains(name) && !p.IsDeleted)
                 .Skip((page - 1) * size).Take(size)
                 .Select(p => ProductMapping.ToDto(p))
@@ -107,7 +107,7 @@ namespace Infrastructure.Repositories
             var products = await _context.Products
                 .AsNoTracking()
                 .Include(p => p.Category)
-                .Where(p => p.CategoryId==categoryId && !p.IsDeleted)
+                .Where(p => p.CategoryId == categoryId && !p.IsDeleted)
                 .Skip((page - 1) * size).Take(size)
                 .Select(p => ProductMapping.ToDto(p))
                 .ToListAsync();
@@ -146,6 +146,14 @@ namespace Infrastructure.Repositories
             _context.Products.Update(product);
             await _context.SaveChangesAsync();
             return true;
+
+        }
+        public async Task<Dictionary<int, Product>> ExistingOrderProducts(List<int> ids)
+        {
+            return await _context.Products
+                .AsNoTracking()
+             .Where(p => ids.Contains(p.Id) && !p.IsDeleted)
+             .ToDictionaryAsync(p => p.Id);
 
         }
 

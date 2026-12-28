@@ -56,6 +56,7 @@ namespace Orders
             builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
             builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
+            builder.Services.AddScoped<IOrderRepository, OrderRepository>();
             builder.Services.AddScoped<AdminSeeder>();
 
             var jwt = builder.Configuration.GetSection("Jwt").Get<JwtSettings>()!;

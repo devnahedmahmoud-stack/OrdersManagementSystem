@@ -48,9 +48,12 @@ namespace Infrastructure.Persistence.Contexts
                     p => p.HasCheckConstraint("CK_Products_Price", "Price>0")
                     );
                 });
-
+            
             modelBuilder.Entity<OrderItem>(
                 item => {
+                    item.Property(item => item.Quantity).IsRequired();
+                    item.Property(item => item.Price).IsRequired();
+                    item.Property(item => item.ProductId).IsRequired();
                     item.HasOne(o => o.Product)
                     .WithMany(p => p.OrderItems)
                     .HasForeignKey(o => o.ProductId)
@@ -63,6 +66,8 @@ namespace Infrastructure.Persistence.Contexts
             modelBuilder.Entity<Order>(
                 o =>
                 {
+                    o.Property(o => o.Total).IsRequired();
+                    o.Property(o => o.Address).HasMaxLength(250);
                     o.ToTable(or => or.HasCheckConstraint("CK_Orders_Total", "Total>0"));
                 });
 

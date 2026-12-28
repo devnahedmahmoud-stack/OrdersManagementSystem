@@ -9,10 +9,8 @@ namespace Domain.Entities
     {
         public int Id { get; set; }
         public DateTime OrderDate { get; set; }= DateTime.Now;
-        public  decimal? Shipping { get; set; }
-        [Required]
-        public decimal Total { get; set; }
-        [MaxLength(250)]
+        public  decimal? Shipping { get; set; }        
+        public decimal Total { get; set; }        
         public string? Address { get; set; } 
         public int UserId { get; set; }
         public User User { get; set; } = null!;

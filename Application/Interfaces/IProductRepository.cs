@@ -19,7 +19,7 @@ namespace Application.Interfaces
         Task<Product?> FindAsync(int id);        
         Task UpdateAsync(int id, Product category);
         Task<bool> DeleteAsync(int id);
-
+        Task<Dictionary<int,Product>> ExistingOrderProducts(List<int> ids);
 
 
     }
