@@ -8,10 +8,10 @@ namespace Application.Interfaces
 {
     public interface IOrderRepository
     {
-        //Task<OrderDto?> GetByIdAsync(int id);
-        //Task<IReadOnlyList<OrderDto>> GetOrdersAsync(int pageNo, int pageSize);
-        //Task<OrderDetails> GetOrderDetailsAsync(int id);
-        //Task<IReadOnlyList<OrderDto>> GetCustomerOrdersAsync(int customerId, int pageNo, int pageSize);
+        Task<OrderDto?> GetByIdAsync(int id);
+        Task<IReadOnlyList<OrderDto>> GetOrdersAsync(int pageNo, int pageSize);
+        Task<IReadOnlyList<OrderDetailsDto>> GetOrderDetailsAsync(int id);
+        Task<IReadOnlyList<OrderDto>> GetCustomerOrdersAsync(int customerId, int pageNo, int pageSize);
         //Task<IReadOnlyList<OrderDto>> GetOrdersDuringAsync(DateTime fromDate,DateTime toDate, int pageNo, int pageSize);
         Task<int> AddAsync(Order order);
         Task<Order?> FindAsync(int id);

@@ -15,7 +15,8 @@ namespace Application.Mapping
                 Id = order.Id,
                 OrderDate = order.OrderDate,
                 //public decimal? Shipping { get; set; }
-                Total = order.Total,
+                Total = order.Total,  
+                UserId= order.UserId
                 //public string? Address { get; set; }        
                 //orderDetails = order.OrderItems
                 //.Select(item => ToOrderDetailsDto(item))
