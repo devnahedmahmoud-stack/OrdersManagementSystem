@@ -8,7 +8,7 @@ namespace Application.DTOs.Orders
 {
     public class OrderDto
     {
-        public int Id { get; set; }
+        public int OrderId { get; set; }
         public DateTime OrderDate { get; set; } = DateTime.Now;
         //public decimal? Shipping { get; set; }
         public decimal Total { get; set; }

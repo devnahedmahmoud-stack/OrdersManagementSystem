@@ -70,6 +70,32 @@ namespace Infrastructure.Repositories
             return orders;
 
         }
+
+        public async Task<CustomerTotalOrdersDto?> GetCustomerTotalOrdersAsync(int customerId)
+        {
+            return await _context.Orders
+                .AsNoTracking()
+                .Where(o => o.UserId == customerId && !o.IsDeleted)                                
+                .GroupBy(o=>o.UserId)                
+                .Select(g => OrderMapping.ToCustomerTotalOrdersDto(g.Count(),g.Sum(o=>o.Total)))
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<IReadOnlyList<OrderDto>> GetOrdersDuringAsync(DateTime fromDate, DateTime toDate, int pageNo, int pageSize)
+        {
+            var orders = await _context.Orders
+                .AsNoTracking()
+                .Where(o => o.OrderDate>=fromDate && o.OrderDate<=toDate && !o.IsDeleted)
+                .OrderBy(o => o.Id)
+                .Skip((pageNo - 1) * pageSize)
+                .Take(pageSize)
+                .Select(o => OrderMapping.ToDto(o))
+                .ToListAsync();
+
+            return orders;
+
+        }
+
         public async Task<int> AddAsync(Order order)
         {
             await _context.Orders.AddAsync(order);

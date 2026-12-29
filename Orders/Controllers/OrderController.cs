@@ -157,7 +157,7 @@ namespace Orders.Controllers
 
         [Authorize]
         [HttpGet("GetCustomerOrders")]
-        public async Task<ActionResult<OrderDetailsDto>> GetCustomerOrders(int pageNo = 1, int pageSize = 10)
+        public async Task<ActionResult<IEnumerable<OrderDto>>> GetCustomerOrders(int pageNo = 1, int pageSize = 10)
         {
             if (pageNo < 0 || pageSize < 0)
                 return BadRequest("PageNo and pageSize values cannot be negative.");
@@ -165,5 +165,35 @@ namespace Orders.Controllers
             var order = await _orderRepository.GetCustomerOrdersAsync(CurrentUserId,  pageNo ,  pageSize );
             return Ok(order);
         }
+
+        [Authorize]
+        [HttpGet("GetCustomerTotalOrders")]
+        public async Task<ActionResult<CustomerTotalOrdersDto>> GetCustomerTotalOrders()
+        {            
+            var report = await _orderRepository.GetCustomerTotalOrdersAsync(CurrentUserId);
+            if (report == null)
+                report=new CustomerTotalOrdersDto
+                {
+                    TotalOrdersCount = 0,
+                    Total = 0
+                };
+
+            return Ok(report);
+        }
+
+
+        [Authorize(Policy ="AdminOnly")]
+        [HttpGet("GetOrdersDuringPeriod")]
+        public async Task<ActionResult<IReadOnlyList<OrderDto>>> GetOrdersDuringPeriod(DateTime fromDate, DateTime toDate, int pageNo, int pageSize)
+        {
+            if (pageNo < 0 || pageSize < 0)
+                return BadRequest("PageNo and pageSize values cannot be negative.");
+
+            var orders = await _orderRepository.GetOrdersDuringAsync(fromDate, toDate, pageNo, pageSize);
+            return Ok(orders);
+
+        }
+
+
     }
 }

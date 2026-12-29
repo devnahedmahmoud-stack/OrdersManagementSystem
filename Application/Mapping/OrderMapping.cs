@@ -12,7 +12,7 @@ namespace Application.Mapping
         {
             return new OrderDto
             {
-                Id = order.Id,
+                OrderId = order.Id,
                 OrderDate = order.OrderDate,
                 //public decimal? Shipping { get; set; }
                 Total = order.Total,  
@@ -59,5 +59,15 @@ namespace Application.Mapping
                 Price = itemPrice
             };
         }
+
+        public static CustomerTotalOrdersDto ToCustomerTotalOrdersDto(int ordersCount,decimal total)
+        {
+            return new CustomerTotalOrdersDto
+            {
+                TotalOrdersCount= ordersCount,
+                Total= total
+            };
+        }
+
     }
 }
