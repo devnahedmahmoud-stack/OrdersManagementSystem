@@ -26,7 +26,21 @@ namespace Orders.Controllers
             _categoryRepository = categoryRepository;
         }
 
-        private int CurrentUserId => int.Parse(User.FindFirstValue("sub")!);
+        //private int CurrentUserId => int.Parse(User.FindFirstValue("sub")!);
+        private int CurrentUserId
+        {
+            get
+            {
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+                    ?? User.FindFirstValue("sub");
+
+                if (string.IsNullOrEmpty(userId))
+                    throw new UnauthorizedAccessException("User ID claim is missing.");
+
+                return int.Parse(userId);
+            }
+        }
+
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<ProductDto>>> GetAll([FromQuery] string? name,[FromQuery] decimal? minPrice, [FromQuery] decimal? maxPrice,[FromQuery] int pageNo=1,[FromQuery] int pageSize=10)
@@ -105,8 +119,8 @@ namespace Orders.Controllers
             if (category == null || category.IsDeleted)
                 return NotFound("Category does not exist.");
 
-            try
-            {
+            //try
+            //{
                 var product = new Product
                 {
                     Name = postProductDto.Name,
@@ -117,11 +131,11 @@ namespace Orders.Controllers
                 };
                 var id = await _productRepository.AddAsync(product);
                 return CreatedAtAction(nameof(GetById), new { id }, ProductMapping.ToDto(product));
-            }
-            catch (Exception)
-            {
-                return Unauthorized(new { message = "Sub claim is missing or invalid." });
-            }
+            //}
+            //catch (Exception)
+            //{
+            //    return Unauthorized(new { message = "Sub claim is missing or invalid." });
+            //}
 
         }
 

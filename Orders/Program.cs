@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using Orders.Middleware;
 
 namespace Orders
 {
@@ -82,9 +83,10 @@ namespace Orders
                 options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
             });
             var app = builder.Build();
-
-            app.UseSwagger();
-            app.UseSwaggerUI();
+            app.UseMiddleware<ExceptionMiddleware>();
+            
+            //app.UseSwagger();
+            //app.UseSwaggerUI();
             using (var scope = app.Services.CreateScope())
             {
                 var seeder = scope.ServiceProvider.GetRequiredService<AdminSeeder>();
@@ -94,6 +96,8 @@ namespace Orders
             //Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
+                app.UseSwagger();
+                app.UseSwaggerUI();
                 app.MapOpenApi();
             }
 

@@ -24,7 +24,20 @@ namespace Orders.Controllers
             _productRepository = productRepository;
         }
 
-        private int CurrentUserId => int.Parse(User.FindFirstValue("sub")!);
+        //private int CurrentUserId => int.Parse(User.FindFirstValue("sub")!);
+        private int CurrentUserId
+        {
+            get
+            {
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+                    ?? User.FindFirstValue("sub");
+
+                if (string.IsNullOrEmpty(userId))
+                    throw new UnauthorizedAccessException("User ID claim is missing.");
+
+                return int.Parse(userId);
+            }
+        }
 
         [Authorize]
         [HttpPost]
