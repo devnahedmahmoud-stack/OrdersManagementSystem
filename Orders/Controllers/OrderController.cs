@@ -13,7 +13,7 @@ namespace Orders.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class OrderController : ControllerBase
+    public class OrderController : BaseApiController // ControllerBase
     {
         private readonly IOrderRepository _orderRepository;
         private readonly IProductRepository _productRepository;
@@ -25,19 +25,19 @@ namespace Orders.Controllers
         }
 
         //private int CurrentUserId => int.Parse(User.FindFirstValue("sub")!);
-        private int CurrentUserId
-        {
-            get
-            {
-                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
-                    ?? User.FindFirstValue("sub");
+        //private int CurrentUserId
+        //{
+        //    get
+        //    {
+        //        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+        //            ?? User.FindFirstValue("sub");
 
-                if (string.IsNullOrEmpty(userId))
-                    throw new UnauthorizedAccessException("User ID claim is missing.");
+        //        if (string.IsNullOrEmpty(userId))
+        //            throw new UnauthorizedAccessException("User ID claim is missing.");
 
-                return int.Parse(userId);
-            }
-        }
+        //        return int.Parse(userId);
+        //    }
+        //}
 
         [Authorize]
         [HttpPost]

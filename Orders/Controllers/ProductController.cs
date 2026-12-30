@@ -10,12 +10,14 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Orders.Extensions;
+using Orders.Middleware;
 
 namespace Orders.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ProductController : ControllerBase
+    public class ProductController : BaseApiController // ControllerBase
     {
         private readonly IProductRepository _productRepository;
         private readonly ICategoryRepository _categoryRepository;
@@ -25,21 +27,24 @@ namespace Orders.Controllers
             _productRepository = productRepository;
             _categoryRepository = categoryRepository;
         }
+        //private int userId => User.GetUserId();
+        //protected int CurrentUserId => User.GetUserId();
+
 
         //private int CurrentUserId => int.Parse(User.FindFirstValue("sub")!);
-        private int CurrentUserId
-        {
-            get
-            {
-                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
-                    ?? User.FindFirstValue("sub");
+        //private int CurrentUserId
+        //{
+        //    get
+        //    {
+        //        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+        //            ?? User.FindFirstValue("sub");
 
-                if (string.IsNullOrEmpty(userId))
-                    throw new UnauthorizedAccessException("User ID claim is missing.");
+        //        if (string.IsNullOrEmpty(userId))
+        //            throw new UnauthorizedAccessException("User ID claim is missing.");
 
-                return int.Parse(userId);
-            }
-        }
+        //        return int.Parse(userId);
+        //    }
+        //}
 
 
         [HttpGet]

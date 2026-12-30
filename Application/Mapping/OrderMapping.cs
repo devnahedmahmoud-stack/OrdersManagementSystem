@@ -12,7 +12,7 @@ namespace Application.Mapping
         {
             return new OrderDto
             {
-                OrderId = order.Id,
+                OrderNo = order.Id,
                 OrderDate = order.OrderDate,
                 //public decimal? Shipping { get; set; }
                 Total = order.Total,  

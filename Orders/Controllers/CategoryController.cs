@@ -13,7 +13,7 @@ namespace Orders.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CategoryController : ControllerBase
+    public class CategoryController :BaseApiController // ControllerBase
     {
 
         private readonly ICategoryRepository _categoryRepository;
@@ -22,7 +22,7 @@ namespace Orders.Controllers
         {
             _categoryRepository = categoryRepository;
         }
-        private int CurrentUserId => int.Parse(User.FindFirstValue("sub")!);
+        //private int CurrentUserId => int.Parse(User.FindFirstValue("sub")!);
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<CategoryDto>>> GetAll()
@@ -57,8 +57,8 @@ namespace Orders.Controllers
             if (existCategory != null)
                 return Conflict(new { message = "Category exists." });
 
-            try
-            {
+            //try
+            //{
                 var category = new Category
                 {
                     Name = postCategory.Name,
@@ -67,11 +67,11 @@ namespace Orders.Controllers
                 };
                 var id = await _categoryRepository.AddAsync(category);
                 return CreatedAtAction(nameof(GetById), new { id }, CategoryMapping.ToDto(category));
-            }
-            catch (Exception)
-            {
-                return Unauthorized(new {message= "Sub claim is missing or invalid." });
-            }
+            //}
+            //catch (Exception)
+            //{
+            //    return Unauthorized(new {message= "Sub claim is missing or invalid." });
+            //}
             
         }
 
