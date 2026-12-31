@@ -72,11 +72,11 @@ An orders management **REST API** built with **ASP.NET Core**, **Onion Architect
       passWord: nahed2026
     
       - **User Management (User)**    
-          **Registration ( Post /api/User/register)(complete)**: As a Customer, I want to create an account with my FullName,Email, and Password so that I can place orders and track my history, done when give valid FullName, Email, and Password and submit the form; the account is created with a hashed password and a confirmation response is returned; duplicate emails are rejected.
+          - **Registration ( Post /api/User/register)(complete)**: As a Customer, I want to create an account with my FullName,Email, and Password so that I can place orders and track my history, done when give valid FullName, Email, and Password and submit the form; the account is created with a hashed password and a confirmation response is returned; duplicate emails are rejected.
       
-          **LogIn (Post /api/User/login)(complete)**: As a Customer, I want to log in and log out securely so that my   personal   details and order history remain private, done when a registered user has valid credentials log in token is created; invalid credentials fail with an unauthorized error.
+          - **LogIn (Post /api/User/login)(complete)**: As a Customer, I want to log in and log out securely so that my   personal   details and order history remain private, done when a registered user has valid credentials log in token is created; invalid credentials fail with an unauthorized error.
       
-          **View all registered users (Get	/api/User)(complete)**: As an Admin, I want to view a list of all registered users and active accounts so that I can track the system users, done when an admin is logged in; the users list loads.
+          - **View all registered users (Get	/api/User)(complete)**: As an Admin, I want to view a list of all registered users and active accounts so that I can track the system users, done when an admin is logged in; the users list loads.
 
       - **Category Management (Category)**
           - **Browse Categories (Get /api/Category)(complete)**: As a Customer, I want to browse a list of product categories so that I can easily find the type of items I'm looking for, done when there are categories and a customer requests the category list; categories are returned with their ids and names.
@@ -88,15 +88,15 @@ An orders management **REST API** built with **ASP.NET Core**, **Onion Architect
       - **Product Management (Product)**
           -	**View Catalog (Get /api/Product/SearchProductsbyCategory)(complete)** : As a Customer, I want to filter by category so that I can quickly find what I need, done when a user filters by category only matching products are returned in a paginated response.
 
-• Search (Get /api/Product)(complete) : As a Customer, I want to search for products by name or filters by price range so that I can quickly find what I need, done when a user searches by name or filters by price range only matching products are returned in a paginated response.
+          - **Search (Get /api/Product)(complete)** : As a Customer, I want to search for products by name or filters by price range so that I can quickly find what I need, done when a user searches by name or filters by price range only matching products are returned in a paginated response.
 
-•	Product Details (Get /api/Product/{id})(complete) : As a Customer, I want to view a product's full details (Name, Price and Category) so that I can decide whether to buy it, done when a user opens product details name, price and category info are displayed if it exists otherwise return not found.
+      	  - **Product Details (Get /api/Product/{id})(complete)** : As a Customer, I want to view a product's full details (Name, Price and Category) so that I can decide whether to buy it, done when a user opens product details name, price and category info are displayed if it exists otherwise return not found.
 
-•	Create (Post /api/Product): As an Admin, I want to add new products linked to a category with details (Name, Price and Category) so that the storefront reflects current inventory done when an admin provides valid product data referencing an existing CategoryId and non-negative price the product is created; duplicate names, invalid category IDs or negative prices are rejected.
+          - **Create (Post /api/Product)(complete)**: As an Admin, I want to add new products linked to a category with details (Name, Price and Category) so that the storefront reflects current inventory done when an admin provides valid product data referencing an existing CategoryId and non-negative price the product is created; duplicate names, invalid category IDs or negative prices are rejected.
 
-• Update Product (Patch /api/Product/{id})(complete) : As an Admin, I want to update existing product details (Name, Price and Category) so that the storefront reflects current inventory done when an admin provides valid product data referencing an existing CategoryId and non-negative price the product is updated; duplicate names, invalid category IDs or negative prices are rejected.
+          - **Update Product (Patch /api/Product/{id})(complete)** : As an Admin, I want to update existing product details (Name, Price and Category) so that the storefront reflects current inventory done when an admin provides valid product data referencing an existing CategoryId and non-negative price the product is updated; duplicate names, invalid category IDs or negative prices are rejected.
 
-•	Delete Product (Delete /api/Product/{id})(complete) : As an Admin, I want to remove products so that users cannot order unavailable items, done when an admin deletes a product it becomes hidden while existing OrderItems remain related.
+          - **Delete Product (Delete /api/Product/{id})(complete)** : As an Admin, I want to remove products so that users cannot order unavailable items, done when an admin deletes a product it becomes hidden while existing OrderItems remain related.
 
 
 ## Maintainers & Contributors
