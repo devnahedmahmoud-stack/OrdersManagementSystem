@@ -43,7 +43,7 @@ An orders management **REST API** built with **ASP.NET Core**, **Onion Architect
 ### Prerequisites
 - [.NET SDK](https://dotnet.microsoft.com/download)
 - [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) (or SQL Server Express / LocalDB)
-- Visual Studio, JetBrains Rider, or VS Code
+- Visual Studio
 
 ### Installation
 
@@ -51,6 +51,33 @@ An orders management **REST API** built with **ASP.NET Core**, **Onion Architect
    ```bash
    git clone [https://github.com/devnahedmahmoud-stack/OrdersManagementSystem.git](https://github.com/devnahedmahmoud-stack/OrdersManagementSystem.git)
    cd OrdersManagementSystem
+
+## Usage
+
+### 1. Run the API
+Start the API from the `Orders` project using the [.NET CLI](https://dotnet.microsoft.com/download) or Visual Studio:
+
+```bash
+dotnet run --project Orders
+
+### 2. Explore Endpoints (Swagger / Postman)
+
+    - demo test accounts :  
+    Admin:
+    email: admin@orders.com,
+    passWord: Orders!123
+    
+    Customer:
+    email: nahed@orders.com,
+    passWord: nahed2026
+    
+      1. User Management (User)
+      •	Registration ( Post /api/User/register)(complete): As a Customer, I want to create an account with my FullName,Email, and Password so that I can place orders and track my history, done when give valid FullName, Email, and Password and submit the form; the account is created with a hashed password and a confirmation response is returned; duplicate emails are rejected.
+      
+      •	LogIn (Post /api/User/login)(complete): As a Customer, I want to log in and log out securely so that my personal   details and order history remain private, done when a registered user has valid credentials log in token is created; invalid credentials fail with an unauthorized error.
+      
+      • View all registered users (Get	/api/User)(complete): As an Admin, I want to view a list of all registered users and active accounts so that I can track the system users, done when an admin is logged in; the users list loads.
+
 
 ## Maintainers & Contributors
 
