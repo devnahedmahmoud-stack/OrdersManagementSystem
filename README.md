@@ -40,7 +40,19 @@ An orders management **REST API** built with **ASP.NET Core**, **Onion Architect
 
 ## Getting Started
 
-1. Clone the repository:
+### Prerequisites
+- [.NET SDK](https://dotnet.microsoft.com/download)
+- [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) (or SQL Server Express / LocalDB)
+- Visual Studio, JetBrains Rider, or VS Code
+
+### Installation
+
+1. **Clone the repository:**
    ```bash
    git clone [https://github.com/devnahedmahmoud-stack/OrdersManagementSystem.git](https://github.com/devnahedmahmoud-stack/OrdersManagementSystem.git)
    cd OrdersManagementSystem
+
+## Maintainers & Contributors
+
+- **Maintainer:** **Nahed Mahmoud** ([devnahedmahmoud-stack](https://github.com/devnahedmahmoud-stack))
+- **Contributors:** Contributions are welcome! See [Pull requests](https://github.com/devnahedmahmoud-stack/OrdersManagementSystem/pulls) for active submissions or open an issue in [Issues](https://github.com/devnahedmahmoud-stack/OrdersManagementSystem/issues) to propose changes.
