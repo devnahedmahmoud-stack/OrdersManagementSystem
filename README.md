@@ -6,18 +6,35 @@
 
 **OrdersManagementSystem**
 
-An orders management backend built with an **Onion Architecture** layout using **C#** , **EF Core** and **SQL** .
+An orders management **REST API** built with **ASP.NET Core**, **Onion Architecture**, **Entity Framework Core**, and **SQL**.
 
+## What the Project Does
+
+- **Manages Users:** Provides RESTful API endpoints (`UserController`) to handle user-related operations such as registering new user and log in.
+- **Manages Categories:** Provides RESTful API endpoints (`CategoryController`) to handle category-related operations.
+- **Manages Products:** Provides RESTful API endpoints (`ProductController`) to handle product-related operations.
+- **Manages Orders:** Provides RESTful API endpoints (`OrderController`) to handle order-related operations.
+- **Handles Data Persistence:** Stores and retrieves data from **SQL Server** using **Entity Framework Core**.
+- **Separates Concerns:** Uses **Onion Architecture** across `Domain`, `Application`, `Infrastructure`, and `Presentation(Orders)` layers so business logic stays independent from the database and API layer.
+- **Supports Reporting & DTOs:** Maps entities to DTOs and provides structured data models for API responses.
+
+## Why the Project Is Useful
+
+- **Centralizes Core E-Commerce Workflows:** Brings user registration/login, categories, products, and order management together in one consistent REST API.
+- **Clean & Maintainable Architecture:** Using **Onion Architecture** separates `Domain`, `Application`, `Infrastructure`, and `Orders`, making it easy to update database logic or add new features without breaking business rules.
+- **Ready to Integrate:** Exposes structured DTO responses and standard RESTful endpoints that any web, mobile, or frontend client can consume.
+- **Reliable Data Management:** Combines **Entity Framework Core** with **SQL Server** and custom SQL queries for structured storage and reporting.
+  
 ## Project Structure
 
-- **Application** — Application layer logic, DTOs, mappings, and base API abstractions (`BaseApiController`, `ClaimsPrincipalExtensions`).
-- **Domain** — Core entities, contracts, and domain rules.
-- **Infrastructure** — Data access, EF Core configurations, repositories, and query/reporting DTOs (e.g., `CustomerTotalOrdersDto`, `GetCustomerTotalOrders`, `GetOrdersDuring...`).
+- **Application** — Application layer logic, DTOs, mappings, and base API abstractions(Interfaces).
+- **Domain** — Core entities.
+- **Infrastructure** — Data access, EF Core configurations, repositories and Services.
 - **Orders** — API/presentation entry point and controllers (e.g., `OrderController`).
 
 ## Tech Stack
 
-- **Language:** C#, T-SQL
+- **Language:** C#, SQLServer
 - **Architecture:** Onion Architecture
 - **Data Access:** Entity Framework Core & SQL queries
 
