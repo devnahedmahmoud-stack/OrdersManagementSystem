@@ -62,7 +62,7 @@ An orders management **REST API** built with **ASP.NET Core**, **Onion Architect
     dotnet run --project Orders
     ```
   - **Explore Endpoints (Swagger / Postman)**
-    - **demo test accounts** :  
+      **demo test accounts** :  
     - **Admin**:
       email: admin@orders.com,
       passWord: Orders!123
@@ -98,6 +98,18 @@ An orders management **REST API** built with **ASP.NET Core**, **Onion Architect
 
           - **Delete Product (Delete /api/Product/{id})(complete)** : As an Admin, I want to remove products so that users cannot order unavailable items, done when an admin deletes a product it becomes hidden while existing OrderItems remain related.
 
+      - **Order Management(Order)**
+          - **Place Order (Post /api/Order)(complete)**: As a Customer, I want to submit my order containing my selected OrderItems so that my purchase is finalized and my total is calculated done when a customer has one or more valid OrderItems and submit the order; total is calculated from OrderItems and the Order is created.
+            
+          - **Edit Order (Put /api/Order/{id})(complete)**: As a Customer, I want to edit my order items, so that my order has my new selected items and my total is calculated, done when a customer edit their own existing order and has one or more valid OrderItems, total is calculated from OrderItems and the Order is updated ; editing another user's order or a non-existent order is rejected.
+                   
+          - **Delete Order (Delete /api/Order/{id})(complete)**: As a Customer, I want to delete my order so that I can remove it when I no longer need it. Done when a customer requests to delete their own existing order, the order is removed ; deleting another user's order or a non-existent order is rejected.
+            
+          - **View system Orders (Get /api/Order)(complete)** : As an Admin, I want to review orders so that i can track orders, done when an admin view orders returned in a paginated response.
+          
+          - **View Order History (Get /api/Order/GetCustomerOrders)(complete)**: As a Customer, I want to view a list of my past orders orderNo, date, and total so that I can keep track of my spending done when a customer has past orders and open order history only their own orders are listed with  orderNo, date and total.
+
+          - **Order Details (Get /api/Order/GetOrderDetails)(complete)**: As a Customer, I want to open a specific order to see the exact list of OrderItems (product name, quantity, price) so that I can verify what I bought, done when a customer owns an order and open its details it shows product name, quantity, Price, can not view an order related to another user .
 
 ## Maintainers & Contributors
 
