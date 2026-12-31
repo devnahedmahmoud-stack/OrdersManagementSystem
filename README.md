@@ -71,23 +71,22 @@ An orders management **REST API** built with **ASP.NET Core**, **Onion Architect
       email: nahed@orders.com,
       passWord: nahed2026
     
-      - **User Management (User)**
-      - 
-      -**Registration ( Post /api/User/register)(complete)**: As a Customer, I want to create an account with my FullName,Email, and Password so that I can place orders and track my history, done when give valid FullName, Email, and Password and submit the form; the account is created with a hashed password and a confirmation response is returned; duplicate emails are rejected.
+      - **User Management (User)**    
+          **Registration ( Post /api/User/register)(complete)**: As a Customer, I want to create an account with my FullName,Email, and Password so that I can place orders and track my history, done when give valid FullName, Email, and Password and submit the form; the account is created with a hashed password and a confirmation response is returned; duplicate emails are rejected.
       
-        **LogIn (Post /api/User/login)(complete)**: As a Customer, I want to log in and log out securely so that my personal   details and order history remain private, done when a registered user has valid credentials log in token is created; invalid credentials fail with an unauthorized error.
+          **LogIn (Post /api/User/login)(complete)**: As a Customer, I want to log in and log out securely so that my   personal   details and order history remain private, done when a registered user has valid credentials log in token is created; invalid credentials fail with an unauthorized error.
       
-        **View all registered users (Get	/api/User)(complete)**: As an Admin, I want to view a list of all registered users and active accounts so that I can track the system users, done when an admin is logged in; the users list loads.
+          **View all registered users (Get	/api/User)(complete)**: As an Admin, I want to view a list of all registered users and active accounts so that I can track the system users, done when an admin is logged in; the users list loads.
 
-    - **Category Management (Category)**
-      - **Browse Categories (Get /api/Category)(complete)**: As a Customer, I want to browse a list of product categories so that I can easily find the type of items I'm looking for, done when there are categories and a customer requests the category list; categories are returned with their ids and names.
+      - **Category Management (Category)**
+          - **Browse Categories (Get /api/Category)(complete)**: As a Customer, I want to browse a list of product categories so that I can easily find the type of items I'm looking for, done when there are categories and a customer requests the category list; categories are returned with their ids and names.
 
-  	- **Create Category (Post /api/Category)(complete)**: As an Admin, I want to create new categories with a name so that I can organize new product lines, done when an admin submits a unique category name, the category is saved; duplicate names are rejected.
+  	      - **Create Category (Post /api/Category)(complete)**: As an Admin, I want to create new categories with a name so that I can organize new product lines, done when an admin submits a unique category name, the category is saved; duplicate names are rejected.
 
-    - **Edit Category (Patch /api/Category/{id})(complete) / Delete Category (Delete /api/Category/{id})(complete)**: As an Admin, I want to update or delete categories (while safely handling or reassigning linked products) so that the catalog stays accurate, done when an admin edits a category, updates save immediately and duplicate names are rejected, when an admin deletes a category that has products deletion is blocked or requires reassignment so no orphaned products remain.
+          - **Edit Category (Patch /api/Category/{id})(complete) / Delete Category (Delete /api/Category/{id})(complete)**: As an Admin, I want to update or delete categories (while safely handling or reassigning linked products) so that the catalog stays accurate, done when an admin edits a category, updates save immediately and duplicate names are rejected, when an admin deletes a category that has products deletion is blocked or requires reassignment so no orphaned products remain.
 
-- **Product Management (Product)**
-•	View Catalog (Get /api/Product/SearchProductsbyCategory)(complete) : As a Customer, I want to filter by category so that I can quickly find what I need, done when a user filters by category only matching products are returned in a paginated response.
+      - **Product Management (Product)**
+          -	**View Catalog (Get /api/Product/SearchProductsbyCategory)(complete)** : As a Customer, I want to filter by category so that I can quickly find what I need, done when a user filters by category only matching products are returned in a paginated response.
 
 • Search (Get /api/Product)(complete) : As a Customer, I want to search for products by name or filters by price range so that I can quickly find what I need, done when a user searches by name or filters by price range only matching products are returned in a paginated response.
 
