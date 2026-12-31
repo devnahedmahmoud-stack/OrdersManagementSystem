@@ -47,21 +47,21 @@ An orders management **REST API** built with **ASP.NET Core**, **Onion Architect
 
 ### Installation
 
-1. **Clone the repository:**
+- **Clone the repository:**
    ```bash
    git clone [https://github.com/devnahedmahmoud-stack/OrdersManagementSystem.git](https://github.com/devnahedmahmoud-stack/OrdersManagementSystem.git)
    cd OrdersManagementSystem
   ```
   ## Usage
 
-### 1. Run the API
+### - **Run the API**
 
 Start the API from the `Orders` project using the [.NET CLI](https://dotnet.microsoft.com/download) or Visual Studio:
 
 ```bash
 dotnet run --project Orders
 ```
-### 2. Explore Endpoints (Swagger / Postman)
+### - **Explore Endpoints (Swagger / Postman)**
     - demo test accounts :  
     Admin:
     email: admin@orders.com,
