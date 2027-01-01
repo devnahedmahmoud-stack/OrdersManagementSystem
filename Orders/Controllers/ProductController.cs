@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Orders.Extensions;
+using Orders.Filters;
 using Orders.Middleware;
 
 namespace Orders.Controllers
@@ -145,6 +146,7 @@ namespace Orders.Controllers
         }
 
         [Authorize(Policy = "AdminOnly")]
+        [AuditChanges<Product>]
         [HttpPatch("{id:int}")]
         public async Task<ActionResult> Update(int id, PostProductDto postProductDto)
         {
@@ -174,6 +176,7 @@ namespace Orders.Controllers
         }
 
         [Authorize(Policy = "AdminOnly")]
+        [AuditChanges<Product>]
         [HttpDelete("{id:int}")]
         public async Task<ActionResult> Delete(int id)
         {

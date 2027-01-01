@@ -81,5 +81,9 @@ namespace Infrastructure.Repositories
             return true;
 
         }
+        public async Task<bool> HasActiveProducts(int id)
+        {
+            return _context.Products.Any(p => p.CategoryId == id && !p.IsDeleted);
+        }
     }
 }

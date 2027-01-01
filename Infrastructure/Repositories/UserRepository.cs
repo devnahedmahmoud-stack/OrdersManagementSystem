@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Text;
 using Application.DTOs.User;
 using Application.Interfaces;
 using Application.Mapping;
+using Azure;
 using Domain.Entities;
 using Infrastructure.Persistence.Contexts;
 using Microsoft.EntityFrameworkCore;
@@ -32,11 +34,12 @@ namespace Infrastructure.Repositories
             await _dbContext.SaveChangesAsync();
             return user.Id;
         }
-        public async Task<IReadOnlyList<UserDto>> GetUsersAsync()
+        public async Task<IReadOnlyList<UserDto>> GetUsersAsync(int pageNo,int pageSize)
         {
             return await _dbContext.Users
                 .AsNoTracking()
                 .Where(u => !u.IsDeleted)
+                .Skip((pageNo - 1) * pageSize).Take(pageSize)
                 .Select(u => new UserDto
                 {
                     Id = u.Id,

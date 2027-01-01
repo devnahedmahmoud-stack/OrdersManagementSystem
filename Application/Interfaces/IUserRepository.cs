@@ -10,7 +10,7 @@ namespace Application.Interfaces
     {
         Task<User?> GetByEmailAsync(string email);
         Task<int> AddAsync(User user);
-        Task<IReadOnlyList<UserDto>> GetUsersAsync();
+        Task<IReadOnlyList<UserDto>> GetUsersAsync(int pageNo=1,int pageSize=10);
         
     }
 }

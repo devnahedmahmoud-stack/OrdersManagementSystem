@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
+using Orders.Filters;
 
 namespace Orders.Controllers
 {
@@ -76,6 +77,7 @@ namespace Orders.Controllers
         }
 
         [Authorize(Policy = "AdminOnly")]
+        [AuditChanges<Category>]
         [HttpPatch("{id:int}")]
         public async Task<ActionResult> Update(int id,PostCategoryDto postCategory)
         {
@@ -97,15 +99,16 @@ namespace Orders.Controllers
         }
 
         [Authorize(Policy = "AdminOnly")]
+        [AuditChanges<Category>]
         [HttpDelete("{id:int}")]
-        public async Task<ActionResult> Delete(int id)
+        public async Task<ActionResult> Delete( int id)
         {
             var category = await _categoryRepository.FindAsync(id);
             if (category == null || category.IsDeleted)
                 return NotFound();
-
-            //if (category.UserId != CurrentUserId)
-            //    return Forbid();
+            
+            if (await _categoryRepository.HasActiveProducts(id))
+            return Conflict("Can not delete category ,there are products related to it.");
 
             await _categoryRepository.DeleteAsync(id);
             return NoContent();

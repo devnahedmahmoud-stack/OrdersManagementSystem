@@ -58,9 +58,11 @@ namespace Orders.Controllers
         [Authorize(Policy = "AdminOnly")]
         [HttpGet]
         [ProducesResponseType(200)]
-        public async Task<ActionResult<IEnumerable<UserDto>>> GetAll()
+        public async Task<ActionResult<IEnumerable<UserDto>>> GetAll([FromQuery] int pageNo=1 ,int pageSize=10)
         {
-            var users = await _userRepository.GetUsersAsync();
+            if (pageNo < 1 || pageSize < 1) 
+                return BadRequest("pageNo and pageSize must be greater than 0");
+            var users = await _userRepository.GetUsersAsync(pageNo ,pageSize);
             return Ok(users);
         }
     }
