@@ -15,6 +15,7 @@ namespace Application.Interfaces
         Task <int> AddAsync(Category category);
         Task UpdateAsync(int id,Category category);
         Task<bool> DeleteAsync(int id);
+
         Task<bool> HasActiveProducts(int id);
     }
 }

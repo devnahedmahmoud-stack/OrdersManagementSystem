@@ -62,6 +62,7 @@ namespace Orders.Controllers
         {
             if (pageNo < 1 || pageSize < 1) 
                 return BadRequest("pageNo and pageSize must be greater than 0");
+
             var users = await _userRepository.GetUsersAsync(pageNo ,pageSize);
             return Ok(users);
         }

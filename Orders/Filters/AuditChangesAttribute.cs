@@ -15,6 +15,7 @@ namespace Orders.Filters
                 context.RouteData.Values["action"],
                 typeof(T).Name,
                 context.RouteData.Values["id"],
+
                 context.Result?.GetType().Name
                 );
         }

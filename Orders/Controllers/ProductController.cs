@@ -164,9 +164,6 @@ namespace Orders.Controllers
             if (category == null || category.IsDeleted)
                 return NotFound("Category does not exist.");
 
-            //if (category.UserId != CurrentUserId)
-            //    return Forbid();
-
             product.Name = postProductDto.Name;
             product.Price = postProductDto.Price;
             product.CategoryId = postProductDto.CategoryId;

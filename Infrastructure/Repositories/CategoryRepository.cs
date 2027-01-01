@@ -85,5 +85,6 @@ namespace Infrastructure.Repositories
         {
             return _context.Products.Any(p => p.CategoryId == id && !p.IsDeleted);
         }
+
     }
 }
